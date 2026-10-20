@@ -1,0 +1,73 @@
+# Lab 4 STARTER config: replace every TODO_* value (README step 0). Keys are real toolkit keys.
+# NeMo Agent Toolkit workflow: order-support agent.
+# Every key below is taken from the NeMo Agent Toolkit docs/source (see README "Sources").
+# Validate for real:   nat validate --config_file workflow.yml
+# Run:                 nat run --config_file workflow.yml --input "Where is order A1234?"
+# Needs:               pip install "nvidia-nat[langchain,mcp]"  + an MCP server and a Piston sandbox
+
+llms:
+  nim_llm:
+    _type: TODO_llm_provider                     # provider/client type, NOT the model
+    model_name: meta/llama-3.3-70b-instruct
+    temperature: 0.0
+    max_tokens: 1024
+    num_retries: 3                               # RetryMixin: total attempts incl. the first
+    retry_on_status_codes: [429, 500, 502, 503, 504]
+  judge_llm:
+    _type: nim
+    model_name: meta/llama-3.3-70b-instruct
+    temperature: 0.0
+
+middleware:
+  tool_timeout:
+    _type: timeout
+    timeout: 20.0
+    timeout_message: "Tool call timed out; try a narrower request."
+  orders_breaker:
+    _type: TODO_breaker_middleware
+    failure_threshold: 3
+    cooldown_period: 60.0
+    half_open_success_threshold: 1
+
+function_groups:
+  orders:                                        # tools discovered from the orders team's MCP server
+    _type: TODO_mcp_function_group
+    server:
+      transport: TODO_transport
+      url: ${ORDERS_MCP_URL:-http://localhost:9901/mcp}
+    include: [lookup_order, get_refund_policy]   # allow-list; never combine with exclude
+    tool_call_timeout: 30
+    reconnect_enabled: true
+    reconnect_max_attempts: 3
+    middleware: [orders_breaker]
+
+functions:
+  current_datetime:
+    _type: current_datetime
+  python_sandbox:
+    _type: code_execution                        # remote Piston sandbox; only stdout returns
+    uri: ${PISTON_URL:-http://127.0.0.1:2000/api/v2/}
+    timeout: 10
+    max_output_characters: 2000
+    middleware: [tool_timeout]
+
+workflow:
+  _type: TODO_native_tool_calling_agent
+  llm_name: nim_llm
+  tool_names: [TODO_group_name, current_datetime, python_sandbox]
+  max_iterations: 8
+  handle_tool_errors: true
+  verbose: false
+  system_prompt: file://prompts/support_system.txt
+
+eval:
+  general:
+    output:
+      dir: ./.tmp/nat_eval/support
+    dataset:
+      _type: json
+      file_path: ./eval_data.json
+  evaluators:
+    trajectory:
+      _type: trajectory
+      llm_name: TODO_judge_llm_name

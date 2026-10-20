@@ -1,0 +1,165 @@
+{
+  "model": "example/llama-8b-instruct (lab manifest, modelled on list-model-profiles output; IDs are sha256 of the description)",
+  "profiles": [
+    {
+      "id": "385a6327347dfc2f115386144bb058b7f076feda4954a5bb3ac0de022be55b8f",
+      "description": "tensorrt_llm-H100-fp8-tp1-throughput",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "H100",
+        "precision": "fp8",
+        "tp": 1,
+        "pp": 1,
+        "profile": "throughput",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 14
+    },
+    {
+      "id": "763b0914dcc877067297d8dd7c742c5bc083b0247ac9c5e27223d7d6f6a38ab2",
+      "description": "tensorrt_llm-H100-fp8-tp2-latency",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "H100",
+        "precision": "fp8",
+        "tp": 2,
+        "pp": 1,
+        "profile": "latency",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 10
+    },
+    {
+      "id": "37e164b72b1d8d872efb7a09e0129fe9aed2901b3e51b1c485e2ce2419b27b90",
+      "description": "tensorrt_llm-H100-bf16-tp1-throughput",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "H100",
+        "precision": "bf16",
+        "tp": 1,
+        "pp": 1,
+        "profile": "throughput",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 22
+    },
+    {
+      "id": "04081de5b3e3c2a9f2b894f781a16355ab74e75805925f13bd2d1af7863bd1a9",
+      "description": "tensorrt_llm-H100-bf16-tp2-latency",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "H100",
+        "precision": "bf16",
+        "tp": 2,
+        "pp": 1,
+        "profile": "latency",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 14
+    },
+    {
+      "id": "5ae34575f37d7f9294636d0b9032aedfe4a689e2e7a1b5216bbec9da020893d5",
+      "description": "tensorrt_llm-H100-bf16-tp1-throughput-lora",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "H100",
+        "precision": "bf16",
+        "tp": 1,
+        "pp": 1,
+        "profile": "throughput",
+        "feat_lora": true
+      },
+      "min_gpu_mem_gb": 24
+    },
+    {
+      "id": "fb9c61d84155e98c472e733f8a577a75bffdff1ddf609412923868dc2600d44d",
+      "description": "tensorrt_llm-A100-bf16-tp1-throughput",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "A100",
+        "precision": "bf16",
+        "tp": 1,
+        "pp": 1,
+        "profile": "throughput",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 22
+    },
+    {
+      "id": "21bd884b35183988bad2390db1e8f36e863905fc31e266a105ad231e66f8054b",
+      "description": "tensorrt_llm-A100-bf16-tp2-latency",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "A100",
+        "precision": "bf16",
+        "tp": 2,
+        "pp": 1,
+        "profile": "latency",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 14
+    },
+    {
+      "id": "4ec2778c6c3b932cee4cc2c9fe5e5ebdbc32bb77f2e0775e73e4d2995c81eef1",
+      "description": "tensorrt_llm-L40S-fp8-tp1-throughput",
+      "tags": {
+        "llm_engine": "tensorrt_llm",
+        "gpu": "L40S",
+        "precision": "fp8",
+        "tp": 1,
+        "pp": 1,
+        "profile": "throughput",
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 14
+    },
+    {
+      "id": "2959bc8f8c488390bcd2626b2fb96921d55df9cfe7366712009c6c0632c512b9",
+      "description": "vllm-bf16-tp1",
+      "tags": {
+        "llm_engine": "vllm",
+        "precision": "bf16",
+        "tp": 1,
+        "pp": 1,
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 22
+    },
+    {
+      "id": "dd46c1481ec705ca911c0c8e863f39f4a7120f4e7671e62b36eb68b3a40cd787",
+      "description": "vllm-bf16-tp2",
+      "tags": {
+        "llm_engine": "vllm",
+        "precision": "bf16",
+        "tp": 2,
+        "pp": 1,
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 14
+    },
+    {
+      "id": "6a7d6b79d463cdfe575e39d27d1a52a17cc56b7b1a0d379723c2cdb3b1cabe04",
+      "description": "vllm-bf16-tp1-lora",
+      "tags": {
+        "llm_engine": "vllm",
+        "precision": "bf16",
+        "tp": 1,
+        "pp": 1,
+        "feat_lora": true
+      },
+      "min_gpu_mem_gb": 26
+    },
+    {
+      "id": "4be2b0cbe1f7cc0e697158fc473da1a2aa30291e9922dbbff3387c24bc893742",
+      "description": "sglang-bf16-tp1",
+      "tags": {
+        "llm_engine": "sglang",
+        "precision": "bf16",
+        "tp": 1,
+        "pp": 1,
+        "feat_lora": false
+      },
+      "min_gpu_mem_gb": 22
+    }
+  ]
+}

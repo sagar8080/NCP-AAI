@@ -1,0 +1,10 @@
+# Core (every lab; tests run offline with these alone)
+openai>=1.40
+pytest>=8
+numpy>=1.26
+pydantic>=2.6
+
+# Optional, only for the labs that say so in their README
+# nvidia-nat            # NeMo Agent Toolkit (nat CLI) – D2/D7 config labs
+# nemoguardrails        # NeMo Guardrails – D9 lab (live mode)
+# langgraph             # D1/D10 checkpoint + interrupt labs (live mode)

@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Orders API", "version": "1.0.0"},
+  "paths": {
+    "/orders/{order_id}": {
+      "get": {
+        "operationId": "getOrder",
+        "summary": "Get one order by ID (read-only).",
+        "parameters": [
+          {"name": "order_id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "Order ID, e.g. A1234"},
+          {"name": "include", "in": "query", "schema": {"type": "string", "enum": ["items", "shipping", "payments"]}},
+          {"name": "X-Request-Id", "in": "header", "schema": {"type": "string"}}
+        ]
+      },
+      "delete": {
+        "operationId": "cancelOrder",
+        "summary": "Cancel an order that has not shipped yet.",
+        "parameters": [
+          {"name": "order_id", "in": "path", "required": true, "schema": {"type": "string"}}
+        ]
+      }
+    },
+    "/orders/{order_id}/refunds": {
+      "post": {
+        "operationId": "create-refund",
+        "summary": "Issue a refund for an order.",
+        "security": [{"oauth2": ["refunds:write"]}],
+        "parameters": [
+          {"name": "order_id", "in": "path", "required": true, "schema": {"type": "string"}}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {
+            "type": "object",
+            "properties": {
+              "amount_eur": {"type": "number", "minimum": 0.01},
+              "reason": {"type": "string", "enum": ["damaged", "late", "duplicate_charge", "other"]}
+            },
+            "required": ["amount_eur", "reason"]
+          }}}
+        }
+      }
+    },
+    "/policies/refunds": {
+      "get": {
+        "operationId": "getRefundPolicy",
+        "summary": "Refund policy for a region.",
+        "parameters": [
+          {"name": "region", "in": "query", "required": true, "schema": {"type": "string", "enum": ["EU", "US", "APAC"]}}
+        ]
+      }
+    }
+  }
+}

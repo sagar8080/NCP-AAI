@@ -1,0 +1,5 @@
+[
+  {"id": "1", "question": "Where is order A1234?", "answer": "Order A1234 has shipped and is in transit."},
+  {"id": "2", "question": "Can I still return order A42? I live in Germany.", "answer": "Yes. EU orders can be returned within 30 days of delivery."},
+  {"id": "3", "question": "I want a refund.", "answer": "The agent asks which order the refund is for."}
+]

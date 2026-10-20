@@ -1,0 +1,28 @@
+# Lab 1 custom rails (Colang 1.0). Actions are registered from solution.py:live_demo().
+
+# ---------------------------------------------------------------- retrieval rail
+define subflow quarantine instruction bearing chunks
+  """Drop retrieved chunks that carry instructions aimed at the model (indirect prompt injection)."""
+  $result = execute quarantine_chunks(text=$relevant_chunks)
+  $relevant_chunks = $result["kept_text"]
+
+# ---------------------------------------------------------------- output rail
+define subflow strip exfiltration links
+  """Remove markdown images / links / bare URLs to non-allow-listed hosts and redact PII."""
+  $result = execute sanitize_output(text=$bot_message)
+  if $result["changed"]
+    $bot_message = $result["text"]
+
+# ---------------------------------------------------------------- dialog rail
+# Destructive requests never go straight to a tool: the bot routes them to a verified human process.
+define user ask to delete account
+  "delete my account"
+  "please erase all my data"
+  "close my account and remove everything"
+
+define bot explain deletion process
+  "Account deletion is irreversible, so it needs identity verification. I've opened a request; a support agent will confirm with you before anything is deleted."
+
+define flow account deletion goes to human
+  user ask to delete account
+  bot explain deletion process
