@@ -1,8 +1,10 @@
-# NCP-AAI — NVIDIA-Certified Professional: Agentic AI (course + mock exam lab)
+# NCP-AAI study guide and practice exams
 
-**Exam date:** Oct 17, 2026, 12:00 PM ET. **Target:** ≥ 80% on every mock before exam day (70% is the pass line these mocks use; NVIDIA does not publish the real cut score).
+An independent study project for the NVIDIA Certified Professional Agentic AI exam. The React and TypeScript app brings together technical lessons, offline labs and four timed mock exams. Each question explains why the correct answer works and where the other options fall short.
 
-**Current reading route:** [14-day technical curriculum](PLAN.md), four focused hours per day. The [course syllabus](course/README.md) explains domain coverage, prerequisites and the official-objective mapping. Full technical explanations, formulas, code/configuration and NVIDIA terminology are in the primary lessons. Labs and mock exams remain separate practice options.
+[Run the exam simulator](#unified-web-app) · [Browse the syllabus](course/README.md) · [Follow the 14-day plan](PLAN.md)
+
+The mocks use a 70% practice threshold. My study target was 80% on each mock. Neither number represents an official NVIDIA passing score.
 
 Two layers, both built on the official blueprint:
 
